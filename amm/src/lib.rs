@@ -3,6 +3,7 @@ pub mod holdings;
 pub mod liquidity;
 pub mod marginfi;
 pub mod math;
+pub mod swap;
 
 pub use vault_sdk::{self, MAX_VAULT_HOLDINGS, VAULT_DISCRIMINATOR, Vault, VaultHolding};
 
