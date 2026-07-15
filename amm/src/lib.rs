@@ -6,6 +6,8 @@ pub mod math;
 
 pub use vault_sdk::{self, MAX_VAULT_HOLDINGS, VAULT_DISCRIMINATOR, Vault, VaultHolding};
 
+pub const VAULT_ACCOUNT_LEN: usize = 8 + core::mem::size_of::<Vault>();
+
 // The SDK's own Jupiter `Amm` adapter is intentionally NOT compiled: jupiter-core-rs
 // owns a first-party `PerenaStarV2Amm` impl built on the primitives above (Vault state,
 // `calc_out_amount`/`required_input_amount`, holdings + marginfi helpers). Keeping this
