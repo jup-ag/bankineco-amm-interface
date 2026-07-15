@@ -94,6 +94,7 @@ pub fn marginfi_config_for_mint(mint: &Pubkey) -> Option<&'static MarginfiMintCo
     }
 }
 
+pub const TOKEN_PROGRAM_ID: Pubkey = pubkey!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 pub const TOKEN_2022_PROGRAM_ID: Pubkey = pubkey!("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
 
 /// Returns the correct SPL token program ID for a given mint.
@@ -103,6 +104,6 @@ pub fn token_program_for_mint(mint: &Pubkey) -> Pubkey {
     if *mint == PYUSD_MINT {
         TOKEN_2022_PROGRAM_ID
     } else {
-        anchor_spl::token::ID
+        TOKEN_PROGRAM_ID
     }
 }

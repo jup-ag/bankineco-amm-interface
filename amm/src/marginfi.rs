@@ -1,5 +1,5 @@
 use solana_pubkey::Pubkey;
-use solana_sdk::instruction::AccountMeta;
+use solana_instruction::AccountMeta;
 use vault_sdk::Vault;
 use crate::constants::{
     MARGINFI_PROGRAM_ID, MAIN_MARGINFI_GROUP, MarginfiMintConfig,

@@ -45,10 +45,12 @@ pub fn required_input_amount(
     asset_price: u64,
     asset_decimals: u8,
     fee_bps: u16,
-) -> u128 {
+) -> Option<u128> {
     const BPS: u128 = 10_000;
     let fee_bps = fee_bps as u128;
-    let effective_bps = BPS.checked_sub(fee_bps).expect("fee_bps must be <= 10_000");
+    // fee_bps > 10_000 is invalid on-chain; return None rather than panicking so a
+    // malformed vault drops the quote instead of crashing the router.
+    let effective_bps = BPS.checked_sub(fee_bps)?;
 
     let (price_in, dec_in, price_out, dec_out) = if is_deposit {
         (asset_price as u128, asset_decimals, share_price as u128, share_decimals)
@@ -58,13 +60,16 @@ pub fn required_input_amount(
 
     // in = ceil(desired_out * price_out * 10^dec_in * BPS / (price_in * 10^dec_out * effective_bps))
     let numerator = (desired_out as u128)
-        .checked_mul(price_out).expect("overflow")
-        .checked_mul(10u128.pow(dec_in as u32)).expect("overflow")
-        .checked_mul(BPS).expect("overflow");
+        .checked_mul(price_out)?
+        .checked_mul(10u128.checked_pow(dec_in as u32)?)?
+        .checked_mul(BPS)?;
 
     let denominator = price_in
-        .checked_mul(10u128.pow(dec_out as u32)).expect("overflow")
-        .checked_mul(effective_bps).expect("overflow");
+        .checked_mul(10u128.checked_pow(dec_out as u32)?)?
+        .checked_mul(effective_bps)?;
 
-    (numerator + denominator - 1) / denominator
+    if denominator == 0 {
+        return None;
+    }
+    Some((numerator.checked_add(denominator - 1)?) / denominator)
 }
