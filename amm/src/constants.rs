@@ -1,8 +1,8 @@
-use solana_pubkey::{ pubkey, Pubkey };
+use solana_pubkey::{Pubkey, pubkey};
 
 // Prod program id — the v2 vault program is an in-place upgrade of the existing
 // Perena Star program, so it keeps this id. Test deployment: 6HyT8NQDpXY5wGkvX7haQVJ5nGUBVXQSkaT6Nf7fbsuJ
-pub const PROGRAM_ID: Pubkey = pubkey!("save8RQVPMWNTzU18t3GBvBkN9hT7jsGjiCQ28FpD9H");
+pub const PROGRAM_ID: Pubkey = pubkey!("6HyT8NQDpXY5wGkvX7haQVJ5nGUBVXQSkaT6Nf7fbsuJ");
 
 // pub const PROD_VAULT: Pubkey = pubkey!("ECJGrTZ6QYMEwiEAnL4oReWF126uc22e9Lojy9qyCjHT"); // vault_id = 0
 pub const TEST_VAULT: Pubkey = pubkey!("Bzj2KQqSaUB9QAWmdz1r4HttLjtGi5UQFTJrLx1B5hYK");
@@ -85,13 +85,13 @@ pub const MARGINFI_CASH: MarginfiMintConfig = MarginfiMintConfig {
 /// Returns `None` for mints with no Marginfi bank configured.
 pub fn marginfi_config_for_mint(mint: &Pubkey) -> Option<&'static MarginfiMintConfig> {
     match *mint {
-        USDC_MINT  => Some(&MARGINFI_USDC),
-        USDT_MINT  => Some(&MARGINFI_USDT),
+        USDC_MINT => Some(&MARGINFI_USDC),
+        USDT_MINT => Some(&MARGINFI_USDT),
         PYUSD_MINT => Some(&MARGINFI_PYUSD),
-        USDG_MINT  => Some(&MARGINFI_USDG),
-        USDS_MINT  => Some(&MARGINFI_USDS),
-        CASH_MINT  => Some(&MARGINFI_CASH),
-        _          => None,
+        USDG_MINT => Some(&MARGINFI_USDG),
+        USDS_MINT => Some(&MARGINFI_USDS),
+        CASH_MINT => Some(&MARGINFI_CASH),
+        _ => None,
     }
 }
 
