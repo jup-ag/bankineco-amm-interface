@@ -3,7 +3,13 @@
 version = 4
 
 [[package]]
-name = "amm"
+name = "autocfg"
+version = "1.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+
+[[package]]
+name = "bankineco-amm"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
@@ -11,12 +17,6 @@ dependencies = [
  "solana-pubkey 3.0.0",
  "vault-sdk",
 ]
-
-[[package]]
-name = "autocfg"
-version = "1.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
 
 [[package]]
 name = "bitflags"
