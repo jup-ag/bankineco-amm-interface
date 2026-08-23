@@ -10,7 +10,7 @@ edition = "2024"
 # its solana-* versions are aligned with jupiter-core-rs's workspace to avoid
 # type/version conflicts.
 [dependencies]
-vault-sdk = "0.1.0"
+vault-sdk = "0.1.1"
 solana-pubkey = { version = "4.2.0", features = ["curve25519"] }
 solana-instruction = "3.4.0"
 
